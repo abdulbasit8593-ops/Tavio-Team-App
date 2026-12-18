@@ -1,0 +1,12 @@
+{
+  "_source": "https://revana.si/openapi.json",
+  "object": "balance",
+  "currency": "usd",
+  "available_usd": 12.5,
+  "held_usd": 0.45,
+  "balance_usd": 12.95,
+  "available_credits": 1250,
+  "held_credits": 45,
+  "balance_credits": 1295,
+  "spent_usd": 3.1
+}

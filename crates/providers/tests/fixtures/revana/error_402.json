@@ -1,0 +1,4 @@
+{
+  "_source": "https://revana.si/openapi.json",
+  "error": {"code": "insufficient_credits", "message": "Not enough credits for this generation.", "request_id": "req_0123456789abcdef0123"}
+}

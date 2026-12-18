@@ -1,0 +1,6 @@
+# Pictures and preview pages of the theme editor. They are made again by:
+#   npx astryx experimental theme editor show tavio --png
+preview.html
+sheet*.html
+*.png
+*.pictures.json

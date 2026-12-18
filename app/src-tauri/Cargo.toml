@@ -1,0 +1,32 @@
+[package]
+name = "takes-app"
+version.workspace = true
+edition.workspace = true
+description = "Tavio Generator, a desktop app for a team of video editors"
+
+[lib]
+name = "takes_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Hardening: never add tauri's "devtools" feature. Without it release builds have no web inspector (debug builds keep it).
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "=2.8.4"
+# app updates from the team server; the NSIS installer is downloaded as it is (no zip), over rustls
+tauri-plugin-updater = { version = "2", default-features = false, features = ["rustls-tls", "system-proxy"] }
+tauri-plugin-process = "2"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+takes-app-core = { path = "../../crates/app-core" }
+takes-client-db = { path = "../../crates/client-db" }
+takes-media = { path = "../../crates/media" }
+
+# The web view's own settings (src/window.rs: the browser's keys and menu off). The versions tauri itself is built
+# with, so nothing is built twice: change them only together with tauri.
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows-core = "0.62"

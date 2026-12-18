@@ -1,0 +1,18 @@
+{
+  "_source": "https://docs.kie.ai/market/common/get-task-detail.md",
+  "code": 200,
+  "msg": "success",
+  "data": {
+    "taskId": "3f2a9c1e7b4d4e0f9a8b6c5d4e3f2a1b",
+    "model": "bytedance/seedance-2-5",
+    "state": "fail",
+    "param": "{\"model\":\"bytedance/seedance-2-5\",\"input\":{\"prompt\":\"a calm street\",\"resolution\":\"480p\",\"aspect_ratio\":\"9:16\",\"duration\":8,\"generate_audio\":true}}",
+    "resultJson": "",
+    "failCode": "500",
+    "failMsg": "Internal error during generation",
+    "costTime": 30000,
+    "completeTime": 1794477630000,
+    "createTime": 1794477600000,
+    "creditsConsumed": 0
+  }
+}

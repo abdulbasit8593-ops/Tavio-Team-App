@@ -1,0 +1,30 @@
+[package]
+name = "takes-cli"
+edition.workspace = true
+version.workspace = true
+description = "takes: the Takes team server from the command line (and from Claude Code)"
+
+[[bin]]
+name = "takes"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+takes-app-core = { path = "../app-core" }
+takes-core = { path = "../core" }
+ureq = "2"
+url = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Console"] }
+
+[dev-dependencies]
+# the integration tests run the `takes` binary against a test server (all already in Cargo.lock)
+takes-server = { path = "../server", features = ["test-util"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "time"] }
+tempfile = "3"
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-none", "postgres", "uuid"] }
+uuid = { version = "1", features = ["v4"] }

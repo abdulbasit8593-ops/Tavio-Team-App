@@ -1,0 +1,24 @@
+[package]
+name = "takes-standin"
+edition.workspace = true
+version.workspace = true
+description = "A local stand-in for the video providers (Revana and Kie shapes). A development and test tool: never part of the installer or the server image."
+
+[lib]
+name = "takes_standin"
+path = "src/lib.rs"
+
+[[bin]]
+name = "takes-standin"
+path = "src/bin/takes-standin.rs"
+
+[dependencies]
+axum = { version = "0.8", features = ["multipart"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "signal", "process", "fs"] }
+# Only for the shared test helper (testutil.rs).
+image = { version = "0.25", default-features = false, features = ["png"] }
+tempfile = "3"
+
+[dev-dependencies]
+reqwest = { version = "0.13", default-features = false }

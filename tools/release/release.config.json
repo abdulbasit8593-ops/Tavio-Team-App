@@ -1,0 +1,7 @@
+{
+  "$comment": "Settings of tools/release/release.mjs; see docs/release.md. Each one can be replaced by its environment variable (TAKES_RELEASE_SERVER, TAKES_SIGN_THUMBPRINT, TAKES_SIGN_TIMESTAMP_URL, TAKES_SIGN_DIGEST).",
+  "server": "",
+  "windowsCertificateThumbprint": "",
+  "windowsTimestampUrl": "http://timestamp.digicert.com",
+  "windowsDigestAlgorithm": "sha256"
+}

@@ -1,0 +1,9 @@
+# sqlx checksums each migration: keep the bytes the same on every checkout
+crates/server/migrations/*.sql text eol=lf
+# files that run or are read on the Linux server: keep LF on every checkout
+*.sh text eol=lf
+deploy/Caddyfile text eol=lf
+deploy/Dockerfile text eol=lf
+deploy/Dockerfile.dockerignore text eol=lf
+deploy/*.yml text eol=lf
+deploy/.env.example text eol=lf

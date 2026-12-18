@@ -1,0 +1,55 @@
+[package]
+name = "takes-server"
+edition.workspace = true
+version.workspace = true
+description = "The team server: accounts, projects, the generation queue and media"
+
+[lib]
+name = "takes_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "takes-server"
+path = "src/main.rs"
+
+[features]
+# The test harness (src/testutil.rs); other crates' tests switch it on too.
+test-util = ["dep:tempfile", "dep:takes-standin", "dep:async-trait"]
+
+[dependencies]
+axum = "0.8"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-none", "postgres", "uuid", "chrono", "json", "migrate", "macros"] }
+takes-core = { path = "../core" }
+takes-media = { path = "../media" }
+takes-providers = { path = "../providers" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "signal", "process", "fs", "io-util"] }
+tokio-stream = "0.1"
+tokio-util = { version = "0.7", features = ["io"] }
+http-body-util = "0.1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+url = "2"
+ipnet = "2"
+# the Drive archive's Google calls (and the test harness)
+reqwest = { version = "0.13", default-features = false, features = ["json", "stream", "native-tls"] }
+md-5 = "0.11"
+tempfile = { version = "3", optional = true }
+takes-standin = { path = "../standin", optional = true }
+async-trait = { version = "0.1", optional = true }
+sha2 = "0.10"
+getrandom = "0.4.3"
+argon2 = "0.5"
+# checks the signature of Google's ID token at sign-in (already in the lock file: the app's TLS uses it)
+ring = "0.17"
+clap = { version = "4", features = ["derive"] }
+chacha20poly1305 = "0.10"
+image = { version = "0.25", default-features = false, features = ["webp", "jpeg"] }
+semver = "1"
+
+[dev-dependencies]
+takes-server = { path = ".", features = ["test-util"] }

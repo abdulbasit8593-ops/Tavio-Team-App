@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavio Generator: Google Flow</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="hd">
+  <img class="logo" src="icons/icon48.png" alt="">
+  <h1>Tavio Generator</h1>
+  <span class="cat">Google Flow</span>
+</header>
+
+<main>
+  <section class="card">
+    <div class="row big"><span id="connDot" class="dot"></span><b id="connText">Checking...</b></div>
+    <p id="connSub" class="muted small"></p>
+  </section>
+
+  <section class="card warn" id="cancelNote" hidden>
+    <p class="small"><b>You pressed Cancel on Chrome's yellow bar.</b> Tavio Generator stopped working in its
+      Flow window. Press <b>Reconnect</b> to let it work again.</p>
+  </section>
+
+  <section class="card" id="flowCard" hidden>
+    <span class="tl">Google Flow</span>
+    <span id="flowText" class="tval">-</span>
+    <span id="flowSub" class="muted small"></span>
+  </section>
+
+  <section class="actions">
+    <button class="btn primary" id="showFlow">Show the Flow window</button>
+    <button class="btn" id="reconnect">Reconnect</button>
+    <button class="btn" id="pause">Pause</button>
+  </section>
+
+  <p class="hint small">Keep the Flow window open and not minimized; it can sit behind your other windows.
+    Chrome shows a yellow bar "Tavio Generator: Google Flow started debugging this browser" while it works.
+    Leave that bar: do not press Cancel.</p>
+  <p class="hint small" id="ver"></p>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

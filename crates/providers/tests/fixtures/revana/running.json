@@ -1,0 +1,15 @@
+{
+  "_source": "https://revana.si/openapi.json",
+  "id": "gen_01JD7Q4ZK3XW",
+  "object": "generation",
+  "model": "seedance-2.5",
+  "status": "running",
+  "output": null,
+  "quoted_usd": 0.36,
+  "reserved_usd": 0.36,
+  "cost_usd": null,
+  "attempts": 1,
+  "error": null,
+  "created_at": "2026-11-12T10:00:00Z",
+  "completed_at": null
+}

@@ -1,0 +1,33 @@
+/* A Google icon (ui/Sym.tsx): a square that takes the text colour. */
+.sym {
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.sym svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* The accent colours of the owner's FlowPilot kits page (2026-11-24). Backgrounds are not taken from there. */
+:root {
+  --tv-green: #199e70;
+  --tv-orange: #cf6116;
+  --tv-ember: #d95926;
+  --tv-green-tint: rgba(25, 158, 112, 0.16);
+  --tv-orange-tint: rgba(207, 97, 22, 0.16);
+  --tv-ember-tint: rgba(217, 89, 38, 0.16);
+  --tv-paper: #ecebe6;
+  --tv-muted: #a9a69e;
+  --tv-faint: #7d7a73;
+}
+
+/* The warning mark of something that costs money although it could be made at no cost (a model Google Flow could
+   make that is set to the paid API). */
+.sym.tv-costs-money {
+  color: var(--tv-orange);
+}

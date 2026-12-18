@@ -1,0 +1,16 @@
+[package]
+name = "takes-media"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+blake3 = "1"
+getrandom = "0.4.3"
+takes-core = { path = "../core" }
+tiny_http = "0.12.0"
+thumbhash = "0.1.0"
+image = { version = "0.25", default-features = false, features = ["webp", "png", "jpeg"] }
+
+[dev-dependencies]
+tempfile = "3"
+ureq = "2"

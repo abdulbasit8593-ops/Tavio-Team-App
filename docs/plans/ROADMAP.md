@@ -1,0 +1,39 @@
+# Tavio Generator: build roadmap
+
+The app is called "Tavio Generator" (the owner's choice, 2026-11-14); "Takes" stays as the working name of the code.
+Design: `../2026-11-11-takes-design.md` (revision 2, approved by the owner on 2026-11-11). Where the build stands, in
+plain English, with the owner's steps: `../build-status.md`.
+
+The design covers several independent subsystems, so it is built as a series of plans. Each plan ends in
+software that runs and can be tested on its own. A plan is written just before it is built, because each one
+depends on what the earlier ones found (the face test decides the first provider; the speed proofs can change
+how the history and the player are built).
+
+| Phase | Plan | What exists when it is done | Needs first | Status (2026-11-14) |
+|---|---|---|---|---|
+| 0 | `2026-11-11-phase0-face-test.md` | A yes/no per provider: do Revana and Kie accept the team's avatar references on Seedance 2.5, and does `@Image1` work through them | The owner's two API keys and 1–3 avatar images; about $1–7 of credits | Replaced by phase 3b's `takes-live --refs <folder>`, which runs the same cases through the real adapters (the plan's separate script is no longer needed). Not run: needs the keys |
+| 1 | `2026-11-11-phase1-foundation-speed-proofs.md` | A Windows app that opens a local history of 50,000 videos, with the three speed requirements measured and passed | Nothing | Done and tested (`docs/phase1-results.md`); the run on an editor's laptop is still open |
+| 2 | Editor screens on local data | The approved mockup as the real app: projects page, composer drawn from the model manifest, Filter and View, list layout, preview with Reuse and Download | Phase 1 passed. Plan: `2026-11-12-phase2-editor-screens.md` | Done and tested (`docs/phase2-results.md`); a file dropped from Explorer by hand is still open |
+| 3 | Team server, sign-in, first provider, real generations | Editors generate real videos; each sees only their own; everything is recorded on the server (who, model, provider, cost) | Owner's answers on the server, sign-in, team size and shared projects (design section 12, items 3, 4, 7, 8). Split in two: 3a (team server, sign-in, sync, the stand-in provider; plan `2026-11-12-phase3a-team-server.md`) and 3b (plan `2026-11-12-phase3b-providers-ledger.md`: real Revana and Kie adapters, spend ledger, limits per person and team, price tables, routing by config with fallback, and the hardening the 3a review asked for before a real provider is called; built on the stand-in, so it does not wait for the face test; the first real calls are an owner step with keys and about $1–7 of credits) | **3a** done and tested (`docs/phase3a-results.md`). **3b** built in fast mode, then tested on 2026-11-13: the tests of Tasks 10-15 and its end-to-end test (Task 23) were written afterwards (`2026-11-13-fast-mode-tests.md`), and its walk-through (Task 24, plus a Cancel step) passes 15 of 15 (`docs/phase3b-results.md`); rulings and the fast-mode note: `2026-11-12-phase3b-rulings.md`; no real provider has been called yet (owner step: `takes-live`) |
+| 4 | Google Drive archive | Every finished video in Drive with its prompt, settings and references, checksum-verified | Phase 3; owner's answer on the Drive account type (item 2) | Built in fast mode from the design (no plan document); tested on 2026-11-13 against a stand-in for Google (connect, archive, the sweep, and the app's "Archived to Drive" line; four bugs fixed). First live test on 2026-11-14 passed: the owner's Google account connected (Testing mode, test user) and 4 stand-in videos reached the owner's Drive with prompts, records and `_index` rows, one fetched back byte for byte (`../build-status.md`, step d). Publishing the Google app needs a home page and privacy policy link first. Owner steps: `deploy/README.md`, "Drive archive" |
+| 5 | `takes` command-line tool and the Claude Code skill | Claude Code runs whole projects with short replies | Phase 3 | Built in fast mode from the design (no plan document); tested on 2026-11-13 (sign-in, agent tokens, batches, listing, cost and the command line itself; two bugs fixed): `crates/cli` and `skills/takes` (set-up: `skills/takes/README.md`) |
+| 6 | Balance check, alerts and cancel | The second provider, routing by server config, fallback and budgets moved into phase 3b (they share the ledger's transactions and could not be tested apart). Left here: the hourly check of each provider's balance against the ledger (`drift` rows) with a warning to managers, an editor's cancel, Kie's callback as a faster path than polling | Phase 3b and its first real run | Fallback, routing, caps, the hourly drift check (a warning in `provider list` and the overview; no alert is sent) and the editor's cancel were built in phase 3b, in fast mode, and tested on 2026-11-13 (a double charge through fallback and three ways a cancel was lost fixed). Not built: Kie's callback (polling is used) |
+| 7 | Installer, signed updates, hardening | An installer the whole team can use, with updates | Phases 3–4; the real name (item 6); macOS yes or no (item 5) | Built in fast mode from the design (no plan document), tested on 2026-11-13 (the server's update routes, the release tool and the app's update notice; the release tool could print the private key, fixed) (`docs/release.md`); Windows only. The real name is in (2026-11-14: "Tavio Generator", identifier `com.tavio.generator`, publisher "Tavio"); the NSIS installer builds as `Tavio Generator_0.1.0_x64-setup.exe` but was never installed and no update was delivered. The updater key is an owner step |
+| 8 | Manager side | Managers keep keys and spend in hand, invite people, and editors download by right-click | The owner's spec of 2026-11-14 (design left to us). Plan: `2026-11-14-manager-side.md` | Built and tested on 2026-11-14 (`docs/manager-side-results.md`): a Manage page for managers and admins only (People with spend today / week / month / all time and the team's totals; Invite by the Slack name with a message for Slack; Keys per provider with their balance, the team default and a key per person), the invite page and `/download` on the server, the join screen greeting the invite's name, right-click Download and Reuse, downloads named `Tavio Generator\<project>\<date>_<time>_<id>.mp4`, and the new name. An end-to-end test and a fourth walk-through (`tools/walk4`) pass. Later: the history screens for senior editors, Google sign-in for managers, Higgsfield (needs its API), changing a role from the app |
+
+Fast mode: on 2026-11-13 the owner asked to skip all tests and finish as soon as possible. Phases 3b, 4, 5 and 7 were
+then built compile-only. Later that day the owner asked to run the tests (all passed; one real bug fixed), then to write
+tests for the fast-mode parts (`2026-11-13-fast-mode-tests.md`): 13 more real bugs were fixed, and the five gaps those
+tests left open were closed. On 2026-11-14 the manager side (phase 8) was built with tests, in three parallel areas,
+then checked together (2 more real bugs fixed). Now 751 Rust, 344 app and 86 tool tests pass, and all
+four walk-throughs pass. `../build-status.md` lists what is still untested and gives the commands to run the tests.
+
+## Rules that hold across all phases
+
+- Speed rules in design section 4 are hard requirements. Phase 1 proves them before any feature is built.
+- The editor app never shows cost, provider, ratings, or other people's work.
+- Provider keys and the Drive token exist only on the server (from phase 3). Nothing secret is committed.
+- Git commits stay local. Nothing is pushed unless the owner asks.
+- The name people see is "Tavio Generator" (`productName` in `app/src-tauri/tauri.conf.json` and
+  `app/src/lib/appName.ts`). Never change it or the identifier once the team has installed the app.
+- Editors never see the Manage page, and every manager answer from the server is refused to them.

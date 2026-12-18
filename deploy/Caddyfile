@@ -1,0 +1,11 @@
+# SERVER_NAME is the server's name without https://, from .env. Caddy gets the certificate for it by itself and
+# sends plain http on to https. The name is either the free one made from the machine's address
+# (203-0-113-7.sslip.io) or the team's own domain.
+{$SERVER_NAME} {
+	reverse_proxy server:8787 {
+		# the client address only: a header a client sends itself is not passed on
+		header_up X-Forwarded-For {remote_host}
+		# keeps the live stream (SSE) flowing instead of waiting for a full buffer
+		flush_interval -1
+	}
+}

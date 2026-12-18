@@ -1,0 +1,4 @@
+{
+  "_source": "https://revana.si/openapi.json",
+  "error": {"code": "rate_limited", "message": "Too many requests. Retry after the time in Retry-After.", "request_id": "req_0123456789abcdef0125"}
+}

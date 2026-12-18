@@ -1,0 +1,4 @@
+{
+  "_source": "https://revana.si/openapi.json",
+  "error": {"code": "idempotency_conflict", "message": "This Idempotency-Key was used with a different body.", "request_id": "req_0123456789abcdef0124"}
+}

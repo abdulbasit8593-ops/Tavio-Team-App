@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "app/src-tauri"]
+
+[workspace.package]
+edition = "2021"
+version = "2.0.0"
+
+[profile.release]
+lto = "thin"
+
+# Password hashing is far too slow unoptimised, which would make every sign-in test take seconds.
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3
+
+# Pictures are read in `takes-media` (`picture.rs`), and that crate, the picture code and its codecs are optimised
+# in debug builds too. Unoptimised, one large picture (4000 by 6000) took some ten seconds to read, so adding
+# reference pictures looked far slower in a test build than it is in the app people get. (The hashing of a stored
+# file is here for the same reason.)
+[profile.dev.package.takes-media]
+opt-level = 3
+[profile.dev.package.image]
+opt-level = 3
+[profile.dev.package.zune-jpeg]
+opt-level = 3
+[profile.dev.package.zune-core]
+opt-level = 3
+[profile.dev.package.png]
+opt-level = 3
+[profile.dev.package.fdeflate]
+opt-level = 3
+[profile.dev.package.simd-adler32]
+opt-level = 3
+[profile.dev.package.crc32fast]
+opt-level = 3
+[profile.dev.package.image-webp]
+opt-level = 3
+[profile.dev.package.byteorder-lite]
+opt-level = 3
+[profile.dev.package.bytemuck]
+opt-level = 3
+[profile.dev.package.blake3]
+opt-level = 3

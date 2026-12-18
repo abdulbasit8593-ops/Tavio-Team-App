@@ -1,0 +1,60 @@
+/* The manager's page (People, Keys, Invite person, Add key) and the join screen's greeting. Tokens and control styles
+   from tokens.css and app.css only: hue-free greys, the lime accent for the primary action, selection and focus. */
+
+/* top bar */
+.mg-top{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:var(--r-ctl);font-size:14px;font-weight:500;color:var(--text-2);white-space:nowrap}
+.mg-top:hover{background:var(--fill);color:var(--text)}
+.mg-top.on{background:var(--fill-hi);color:var(--text)}
+.crumbs .here{padding:4px 8px;color:var(--text)}
+
+/* spend strip */
+.mg-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 22px}
+.mg-stat{display:grid;gap:4px;padding:12px 14px;border-radius:var(--r-card);background:var(--fill)}
+.mg-stat small{font-size:12px;font-weight:500;color:var(--text-2)}
+.mg-stat b{font-size:16px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
+/* tables */
+.mg-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.mg-table th{padding:0 12px 8px;text-align:left;font-size:12px;font-weight:500;color:var(--text-2);white-space:nowrap;border-bottom:1px solid var(--line)}
+.mg-table td{padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:middle;white-space:nowrap}
+.mg-table tbody tr:hover td{background:var(--panel)}
+.mg-table tbody tr:hover td:first-child{border-radius:8px 0 0 8px}
+.mg-table tbody tr:hover td:last-child{border-radius:0 8px 8px 0}
+.mg-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.mg-table .dim{color:var(--text-2)}
+.mg-table .bad{color:var(--danger)}
+.mg-table tr.off td{color:var(--text-3)}
+.mg-table td.act{width:44px;text-align:right}
+.mg-table td.act .ib2{margin-left:auto}
+.mg-who{display:grid;gap:2px;min-width:0}
+.mg-who b,.mg-name{font-weight:500}
+.mg-who small{font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.mg-line{display:flex;align-items:center;gap:8px}
+.mg-badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:99px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-size:12px;font-weight:500}
+.mg-bal{display:inline-flex;align-items:center;gap:8px}
+.mg-bal .mg-who{min-width:96px}
+.mg-bal .ib2:disabled{cursor:default}
+.mg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mg-invites{margin-top:28px}
+.mg-invites h2{margin:0 0 10px 4px;font-size:14px;font-weight:600}
+.mg-none{margin:0 0 0 4px;font-size:14px;color:var(--text-3)}
+.mg-empty{padding:48px 20px}
+
+/* popovers and dialogs */
+.np.mg-confirm{width:300px}
+.mg-confirm p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--text)}
+.dlg.mg-dlg{width:440px;gap:14px}
+.mg-form{display:grid;gap:14px}
+.mg-form .dlg-foot{margin-top:2px}
+.mg-label{font-size:12px;font-weight:500;color:var(--text-2)}
+.mg-form input::placeholder,.mg-rename input::placeholder{color:var(--text-3)}
+.mg-hint{font-size:12px;line-height:1.4;color:var(--text-3)}
+.mg-msg{max-height:220px;overflow:auto;padding:12px 14px;border-radius:var(--r-card);border:1px solid var(--line-strong);background:var(--input-bg);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.mg-links{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0;font-size:12px}
+.mg-links dt{color:var(--text-2)}
+.mg-links dd{margin:0;color:var(--text);overflow-wrap:anywhere;user-select:text}
+
+/* join screen: the invite's name */
+.auth-welcome{display:grid;gap:4px;padding:12px 14px;border-radius:var(--r-card);background:var(--fill)}
+.auth-welcome b{font-size:14px;font-weight:600}
+.auth-welcome span{font-size:12px;color:var(--text-2)}

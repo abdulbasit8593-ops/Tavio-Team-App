@@ -1,0 +1,11 @@
+{
+  "_source": "https://revana.si/openapi.json",
+  "object": "quote",
+  "model": "seedance-2.5",
+  "currency": "usd",
+  "quoted_usd": 0.45,
+  "reserved_usd": 0.45,
+  "estimated_seconds": 90,
+  "available_usd": 12.5,
+  "enough_credit": true
+}

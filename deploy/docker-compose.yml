@@ -1,0 +1,101 @@
+# The team server of version 2: the database, the server and Caddy (https).
+# deploy/setup.sh writes .env and runs this. By hand, in this folder:  sudo docker compose up -d --build
+# What each setting is: .env.example. What is left out on purpose: README.md, "Settings left out".
+name: tavio
+
+# each container keeps at most 5 files of 10 MB of its own output, so the disk never fills with logs
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: takes
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: takes
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U takes -d takes"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    # no published port: only the server reaches the database
+
+  server:
+    image: tavio-server
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        CARGO_BUILD_JOBS: ${BUILD_JOBS:-2}
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TAKES_DATABASE_URL: postgres://takes:${POSTGRES_PASSWORD}@db:5432/takes
+      TAKES_MASTER_KEY: ${TAKES_MASTER_KEY:?set TAKES_MASTER_KEY in .env}
+      # the address the laptops use; setup.sh writes it from SERVER_NAME
+      TAKES_PUBLIC_URL: ${TAKES_PUBLIC_URL:?set TAKES_PUBLIC_URL in .env}
+      # inside the Compose network, where Caddy reaches it
+      TAKES_LISTEN: 0.0.0.0:8787
+      TAKES_MEDIA_DIR: /data/media
+      # Caddy sets X-Forwarded-For; the server believes it only from this range (the network below)
+      TAKES_TRUSTED_PROXIES: 172.28.0.0/24
+      # app updates and the download page: the installers and latest.json in the releases folder (docs/release.md)
+      TAKES_RELEASES_DIR: /data/releases
+      # the key guard on Cloudflare (guard/README.md). Without both the server hands out no work.
+      TAKES_GUARD_URL: ${TAKES_GUARD_URL:-}
+      TAKES_GUARD_KEY: ${TAKES_GUARD_KEY:-}
+      # the Google client (type "Desktop app") for "Continue with Google" and the company's Google Drive
+      TAKES_GOOGLE_SIGNIN_CLIENT_ID: ${TAKES_GOOGLE_SIGNIN_CLIENT_ID:-}
+      TAKES_GOOGLE_SIGNIN_CLIENT_SECRET: ${TAKES_GOOGLE_SIGNIN_CLIENT_SECRET:-}
+      TAKES_DRIVE_UPLOAD_BEARER: ${TAKES_DRIVE_UPLOAD_BEARER:-}
+      # the calendar of the spending limits' days and months
+      TAKES_BUDGET_TZ: ${TAKES_BUDGET_TZ:-UTC}
+      # the address the privacy page (/privacy) gives for questions
+      TAKES_CONTACT_EMAIL: ${TAKES_CONTACT_EMAIL:-}
+    volumes:
+      - media:/data/media
+      - ${TAVIO_RELEASES:-./releases}:/data/releases:ro
+    ports:
+      # for checks on this machine only (curl http://127.0.0.1:8787/v1/health); the internet reaches Caddy alone
+      - "127.0.0.1:8787:8787"
+    stop_grace_period: 20s
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      - server
+    environment:
+      SERVER_NAME: ${SERVER_NAME:?set SERVER_NAME in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+# a fixed range, so the server knows which address is Caddy's (TAKES_TRUSTED_PROXIES)
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  db:
+  media:
+  caddy_data:
+  caddy_config:

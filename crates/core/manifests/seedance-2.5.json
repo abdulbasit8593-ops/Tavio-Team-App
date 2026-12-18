@@ -1,0 +1,26 @@
+{
+  "id": "seedance-2.5", "name": "Seedance 2.5", "prompt_max_chars": 20480,
+  "modes": [
+    { "id": "text",   "tab": "create", "inputs": [],                          "required": [] },
+    { "id": "refs",   "tab": "create", "inputs": ["image", "video", "audio"], "required": [] },
+    { "id": "frames", "tab": "create", "inputs": ["start", "end"],            "required": ["start"] },
+    { "id": "edit",   "tab": "edit",   "inputs": ["source", "image"],         "required": ["source"] }
+  ],
+  "inputs": [
+    { "role": "image",  "kind": "image", "max": 30, "mention": "Image", "label": "Image",  "plural": "images" },
+    { "role": "video",  "kind": "video", "max": 10, "max_total_ms": 30000, "mention": "Video", "label": "Video", "plural": "videos", "total_label": "Reference videos" },
+    { "role": "audio",  "kind": "audio", "max": 10, "max_total_ms": 30000, "mention": "Audio", "label": "Audio", "plural": "audio clips", "total_label": "Reference audio" },
+    { "role": "start",  "kind": "image", "max": 1, "label": "Start frame", "plural": "start frame", "hint": "First image of the video" },
+    { "role": "end",    "kind": "image", "max": 1, "label": "End frame", "plural": "end frame", "hint": "Optional", "requires": "start" },
+    { "role": "source", "kind": "video", "max": 1, "min_ms": 4000, "max_ms": 30000, "label": "Source video", "plural": "source video", "hint": "The video you want to change" }
+  ],
+  "params": [
+    { "id": "duration", "label": "Duration", "kind": "int_or_auto", "min": 4, "max": 30, "default": 10, "presets": ["auto", 5, 8, 10, 15, 20, 30], "unit": "s", "place": "cell", "hint": "4 to 30 seconds. Auto lets the model choose." },
+    { "id": "aspect_ratio", "label": "Aspect ratio", "kind": "enum", "options": ["auto", "9:16", "16:9", "1:1", "3:4", "4:3", "21:9"], "default": "9:16", "place": "cell",
+      "lock": { "modes": ["frames", "edit"], "value": "auto", "hint": "Follows the frame or the source video" } },
+    { "id": "resolution", "label": "Quality", "kind": "enum", "options": ["480p", "720p"], "default": "480p", "place": "cell" },
+    { "id": "sound", "label": "Sound", "kind": "bool", "default": true, "place": "prompt" },
+    { "id": "return_last_frame", "label": "Save the last frame", "kind": "bool", "default": false, "place": "more", "needs": "return_last_frame", "hint": "Keeps the final frame as an image, ready to start the next clip." },
+    { "id": "web_search", "label": "Web search", "kind": "bool", "default": false, "place": "more", "needs": "web_search", "hint": "Lets the model look up real places and objects named in the prompt." }
+  ]
+}

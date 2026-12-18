@@ -1,0 +1,55 @@
+/* The order of the layers must be named before anything loads: Tailwind's utilities last, so a class on an Astryx
+   component can still override it. This file is the first stylesheet the app imports. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "../themes/tavio/tavio.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* The app fills its window and never moves in it.
+   The page itself cannot be scrolled, by hand or from code: html and body are fixed to the window's edges, and what
+   would stick out of them is cut off, not scrolled to. Only the boxes inside scroll (a gallery, a form, a list, a
+   menu).
+   And the page never bounces. On a touchpad or a touch screen the web view pulls a page like a rubber band when a
+   scroll goes past its end, and a list that is at its own end hands its scroll on to the page: so the whole app moved
+   in its window. A page that cannot scroll (overflow: hidden) with `overscroll-behavior: none` has no rubber band.
+   (That rule is on the page only, never on every element: in this web view it also counts on a box that has nothing
+   to scroll, and there it kept the wheel from reaching the list around it.) */
+html,
+body {
+  position: fixed;
+  inset: 0;
+}
+html {
+  overflow: hidden;
+}
+body,
+#root {
+  overflow: clip;
+}
+html,
+body,
+#root {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+/* A table whose columns are fitted to its room and whose row menu is pinned to the right edge (v2/tableFit.ts: People
+   and Keys). A table lies edge to edge over the page's side padding, but the web view holds a pinned cell at the
+   padding's inner edge: six steps (24 px) to the left of its own place, over the end of the column before it. This
+   puts the pinned cells back into their place. They are also see-through: the fitted table never slides under
+   them, so they need no paint of their own (the design system gives them the card colour, which stood out from the
+   page as a lighter band). */
+.tv-fit-table [data-astryx-table-pinned] {
+  inset-inline-end: calc(var(--spacing, 4px) * -6) !important;
+  background: transparent !important;
+}
+.tv-fit-table [data-astryx-table-pinned]::before,
+.tv-fit-table [data-astryx-table-pinned]::after {
+  background: none !important;
+  box-shadow: none !important;
+}

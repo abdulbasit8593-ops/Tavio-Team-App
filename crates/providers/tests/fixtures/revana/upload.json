@@ -1,0 +1,14 @@
+{
+  "_source": "https://revana.si/openapi.json",
+  "id": "upl_01JD7Q5B2M",
+  "object": "upload",
+  "url": "https://files.revana.example/u/upl_01JD7Q5B2M/ref.png",
+  "expires_at": "2026-11-26T10:00:00Z",
+  "upload_url": "https://uploads.revana.example/upl_01JD7Q5B2M",
+  "upload_method": "PUT",
+  "upload_headers": {"content-type": "image/png"},
+  "upload_expires_at": "2026-11-12T11:00:00Z",
+  "content_type": "image/png",
+  "bytes": 48213,
+  "filename": "ref.png"
+}

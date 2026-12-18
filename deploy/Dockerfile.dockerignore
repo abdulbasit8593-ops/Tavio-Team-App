@@ -1,0 +1,22 @@
+# The archive of tools/deploy/pack.mjs holds none of these. They matter when the image is built from a whole checkout.
+.git
+.superpowers
+.worktrees
+target
+dev-data
+dev-tools
+dist-release
+dist-deploy
+deploy/.env
+deploy/releases
+app/node_modules
+app/dist
+app/src
+bench
+design
+docs
+fixtures
+flow
+guard
+skills
+tools

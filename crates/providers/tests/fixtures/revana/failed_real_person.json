@@ -1,0 +1,20 @@
+{
+  "_source": "https://revana.si/openapi.json",
+  "id": "gen_01JD7Q4ZK3XW",
+  "object": "generation",
+  "model": "seedance-2.5",
+  "status": "failed",
+  "output": null,
+  "quoted_usd": 0.36,
+  "reserved_usd": 0.36,
+  "cost_usd": 0,
+  "attempts": 1,
+  "error": {
+    "code": "content_policy",
+    "message": "The input appears to show a real person.",
+    "retryable": false,
+    "reason": "real_person"
+  },
+  "created_at": "2026-11-12T10:00:00Z",
+  "completed_at": "2026-11-12T10:00:12Z"
+}

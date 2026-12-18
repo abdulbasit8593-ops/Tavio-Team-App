@@ -1,0 +1,17 @@
+{
+  "gemini-omni": {
+    "no_auto_ratio": ["frames"]
+  },
+  "ltx-2.5-fast": {
+    "no_end": "Revana lists a last frame for this model but refuses one. It is made from a start frame only."
+  },
+  "ltx-2.5-pro": {
+    "no_end": "Revana lists a last frame for this model but refuses one. It is made from a start frame only."
+  },
+  "veo-3.1-fast": {
+    "fixed": { "refs": { "duration": 8 } }
+  },
+  "veo-3.1-lite": {
+    "fixed": { "refs": { "duration": 8 } }
+  }
+}

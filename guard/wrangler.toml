@@ -1,0 +1,24 @@
+# The key guard of Tavio Generator as a Cloudflare Worker (see README.md in this folder).
+# No secret is written in this file. GUARD_KEY is set as a secret on Cloudflare, never here.
+name = "tavio-key-guard"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+# Served at https://tavio-key-guard.<your-subdomain>.workers.dev
+workers_dev = true
+
+# The hosts the guard may pass a request on to, separated by commas. A target must be on this list as well as on the
+# sealed key's own list. (Set on Cloudflare since 2026-11-25. A new API or a new upload host must be added here and
+# put on Cloudflare, or its requests are refused with guard_host.)
+[vars]
+ALLOWED_HOSTS = "api.revana.si,api.kie.ai,kieai.redpandaai.co"
+
+# ALLOW_LOCAL is never set here: it is for the runner on a developer's own computer (tools/dev/guard.mjs) only.
+
+# The guard writes one line for each call: the time, the generation, the person, the API's host and the status. To
+# keep those lines for three days, take the two "#" below away. `invocation_logs = false` keeps Cloudflare from
+# also keeping each request's own details, which the guard never writes down itself.
+# [observability]
+# enabled = true
+# [observability.logs]
+# invocation_logs = false

@@ -1,0 +1,14 @@
+{
+  "id": "nano-banana-2.1", "name": "Nano Banana 2.1", "kind": "image", "prompt_max_chars": 20000,
+  "modes": [
+    { "id": "text", "tab": "create", "inputs": [],        "required": [] },
+    { "id": "refs", "tab": "create", "inputs": ["image"], "required": [] }
+  ],
+  "inputs": [
+    { "role": "image", "kind": "image", "max": 10, "label": "Image", "plural": "images", "hint": "Pictures to edit or to take from" }
+  ],
+  "params": [
+    { "id": "aspect_ratio", "label": "Aspect ratio", "kind": "enum", "options": ["auto", "9:16", "16:9", "1:1", "3:4", "4:3", "2:3", "3:2", "4:5", "5:4", "21:9"], "default": "9:16", "place": "cell", "hint": "Auto follows the first picture." },
+    { "id": "resolution", "label": "Size", "kind": "enum", "options": ["1K", "2K", "4K"], "default": "1K", "place": "cell" }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "name": "tavio",
+  "like": "gothic",
+  "mode": "dark-only",
+  "settings": [
+    {
+      "thing": "--color-background-surface",
+      "value": "#0b0d0e",
+      "source": "token"
+    },
+    {
+      "thing": "--color-background-body",
+      "value": "#15191b",
+      "source": "token"
+    },
+    {
+      "thing": "--color-border",
+      "value": "#e8f1f630",
+      "source": "token"
+    },
+    {
+      "thing": "padding-block",
+      "value": "10px",
+      "source": "property",
+      "on": "side-nav-item"
+    },
+    {
+      "thing": "padding-block",
+      "value": "12px",
+      "source": "property",
+      "on": "side-nav-section"
+    },
+    {
+      "thing": "padding-inline",
+      "value": "12px",
+      "source": "property",
+      "on": "tooltip"
+    },
+    {
+      "thing": "font-size",
+      "value": "var(--text-supporting-size)",
+      "source": "property",
+      "on": "tooltip"
+    },
+    {
+      "thing": "white-space",
+      "value": "nowrap",
+      "source": "property",
+      "on": "table-header-cell"
+    },
+    {
+      "thing": "--spacing-4",
+      "value": "1.5rem",
+      "source": "token",
+      "on": "dialog"
+    },
+    {
+      "thing": "padding-top",
+      "value": "10px",
+      "source": "property",
+      "on": "dialog-header-title-block"
+    },
+    {
+      "thing": "padding-bottom",
+      "value": "6px",
+      "source": "property",
+      "on": "dialog-header-title-block"
+    },
+    {
+      "thing": "margin-top",
+      "value": "4px",
+      "source": "property",
+      "on": "dialog-header-end-content"
+    },
+    {
+      "thing": "border",
+      "value": "1px solid var(--color-border)",
+      "source": "property",
+      "on": "dialog"
+    },
+    {
+      "thing": "margin-top",
+      "value": "8px",
+      "source": "property",
+      "on": "alert-dialog-description"
+    },
+    {
+      "thing": "accent",
+      "value": "#199E70",
+      "source": "dial"
+    },
+    {
+      "thing": "success",
+      "value": "#199E70",
+      "source": "dial"
+    },
+    {
+      "thing": "warning",
+      "value": "#CF6116",
+      "source": "dial"
+    },
+    {
+      "thing": "danger",
+      "value": "#D95926",
+      "source": "dial"
+    },
+    {
+      "thing": "color",
+      "value": "#0b0d0e",
+      "source": "property",
+      "on": "button",
+      "when": "variant:destructive",
+      "mode": "dark"
+    },
+    {
+      "thing": "--color-text-primary",
+      "value": "#ECEBE6",
+      "source": "token",
+      "mode": "dark"
+    },
+    {
+      "thing": "--color-text-secondary",
+      "value": "#A9A69E",
+      "source": "token",
+      "mode": "dark"
+    },
+    {
+      "thing": "--color-icon-primary",
+      "value": "#ECEBE6",
+      "source": "token",
+      "mode": "dark"
+    },
+    {
+      "thing": "--color-icon-secondary",
+      "value": "#A9A69E",
+      "source": "token",
+      "mode": "dark"
+    },
+    {
+      "thing": "background-color",
+      "value": "var(--color-accent-muted)",
+      "source": "property",
+      "on": "side-nav-item",
+      "state": "selected"
+    },
+    {
+      "thing": "--color-accent-muted",
+      "value": "#199e7029",
+      "source": "token",
+      "mode": "dark"
+    },
+    {
+      "thing": "headings",
+      "value": "semibold",
+      "source": "dial",
+      "axis": "weight"
+    },
+    {
+      "thing": "--color-background-error-inverted",
+      "value": "#d95926",
+      "source": "token",
+      "on": "toast",
+      "when": "type:error",
+      "mode": "dark"
+    },
+    {
+      "thing": "color",
+      "value": "#0b0d0e",
+      "source": "property",
+      "on": "toast",
+      "when": "type:error",
+      "mode": "dark"
+    },
+    {
+      "thing": "font",
+      "value": "\"Geist Variable\", \"Segoe UI Variable Text\", \"Segoe UI\", system-ui, sans-serif",
+      "source": "dial"
+    }
+  ],
+  "lifted": [],
+  "palette": "eeace75c200c02679e994d1fd27da4303558eb82d99a3d51fc54e3da614ac05b"
+}

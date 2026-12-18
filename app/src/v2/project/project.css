@@ -1,0 +1,1070 @@
+/* The project page's own parts: the wall's tiles, the list's rows, the player and the prompt box. They are plain
+   elements (hundreds are drawn, each placed by the gallery's own layout, and the fast path was measured), so their
+   look lives here. Every colour, size and radius is one of the theme's variables: nothing is fixed by hand. */
+@layer components {
+  /* ---------- the wall and the list: one scroll box each ---------- */
+  .pj-wall {
+    position: relative;
+    height: 100%;
+  }
+  .pj-scroll {
+    position: relative;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  /* every scroll box of the page has the same quiet scrollbar */
+  .pj-scroll,
+  .pj-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-emphasized) transparent;
+  }
+  /* gives the scroll box its full height: the tiles and rows are placed over it */
+  .pj-sizer {
+    width: var(--border-width);
+    pointer-events: none;
+  }
+  /* the hover pool puts its videos here, over the tiles */
+  .pj-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+  .pj-day {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding-inline: var(--spacing-1);
+    color: var(--color-text-secondary);
+    font-size: var(--text-label-size);
+    font-weight: var(--font-weight-semibold);
+    pointer-events: none;
+  }
+  .pj-day.is-list {
+    right: 0;
+    align-items: flex-end;
+    padding-block-end: var(--spacing-2);
+  }
+  .pj-daychip {
+    position: absolute;
+    left: var(--spacing-1-5);
+    top: var(--spacing-1-5);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    height: var(--spacing-6);
+    padding-inline: var(--spacing-3);
+    border-radius: var(--radius-full);
+    background: var(--color-overlay);
+    color: var(--color-on-dark);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    backdrop-filter: blur(var(--spacing-3));
+    pointer-events: none;
+  }
+
+  /* ---------- a tile ---------- */
+  .pj-tile {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-inner);
+    background-color: var(--color-background-muted);
+    background-size: 100% 100%;
+    cursor: pointer;
+    contain: strict;
+  }
+  .pj-tile > img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pj-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 var(--border-width) var(--color-border);
+    pointer-events: none;
+  }
+  .pj-tile.is-selected::after {
+    box-shadow: inset 0 0 0 calc(var(--border-width) * 2) var(--color-accent);
+  }
+  .pj-tile.is-waiting,
+  .pj-tile.is-failed {
+    display: grid;
+    place-items: center;
+    background-color: var(--color-background-card);
+  }
+  /* a slow light crosses an item that is waiting or being made */
+  .pj-tile.is-waiting::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, var(--color-overlay-hover) 50%, transparent 70%);
+    background-size: 220% 100%;
+    animation: pj-sheen calc(var(--duration-slow) * 2) linear infinite;
+  }
+  .pj-state {
+    position: relative;
+    display: grid;
+    gap: var(--spacing-2);
+    justify-items: center;
+    padding: var(--spacing-2);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+  }
+  .pj-state b {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  .pj-state .sym {
+    color: var(--color-icon-error);
+  }
+  /* a ring that fills with the progress (--p, 0 to 100) */
+  .pj-ring {
+    --p: 0;
+    display: block;
+    width: var(--spacing-10);
+    height: var(--spacing-10);
+    border-radius: var(--radius-full);
+    background: conic-gradient(var(--color-accent) calc(var(--p) * 1%), var(--color-track) 0);
+    mask: radial-gradient(circle, transparent 56%, black 58%);
+  }
+  .pj-ring.is-small {
+    width: var(--spacing-6);
+    height: var(--spacing-6);
+  }
+  .pj-tile-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--color-on-dark);
+    opacity: 0;
+    transition: opacity var(--duration-fast-min);
+  }
+  .pj-tile-play svg {
+    filter: drop-shadow(0 var(--spacing-0-5) var(--spacing-1-5) var(--color-shadow));
+  }
+  /* What an item is, at a glance: a small picture or film icon in the corner of every tile and of every row's
+     thumbnail. A dark see-through plate with a light edge carries it, so it reads on a bright picture and on a dark
+     one alike. */
+  .pj-kind {
+    position: absolute;
+    z-index: 2;
+    left: var(--spacing-1-5);
+    bottom: var(--spacing-1-5);
+    display: grid;
+    place-items: center;
+    width: var(--spacing-6);
+    height: var(--spacing-6);
+    border-radius: var(--radius-inner);
+    background: color-mix(in srgb, black 62%, transparent);
+    box-shadow: inset 0 0 0 var(--border-width) color-mix(in srgb, white 22%, transparent);
+    color: white;
+    backdrop-filter: blur(var(--spacing-1));
+    pointer-events: none;
+  }
+  .pj-kind.is-small {
+    left: var(--spacing-0-5);
+    bottom: var(--spacing-0-5);
+    width: var(--spacing-4);
+    height: var(--spacing-4);
+  }
+  .pj-tile-info {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    justify-content: space-between;
+    /* the length stands beside the kind mark, which keeps the corner */
+    padding: var(--spacing-6) var(--spacing-2) var(--spacing-2) calc(var(--spacing-1-5) + var(--spacing-6) + var(--spacing-1-5));
+    background: linear-gradient(to top, var(--color-overlay), transparent);
+    color: var(--color-on-dark);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    opacity: 0;
+    transition: opacity var(--duration-fast-min);
+  }
+  .pj-tile:hover .pj-tile-play,
+  .pj-tile:hover .pj-tile-info {
+    opacity: 1;
+  }
+
+  /* an item of "Removed by me": dimmed under a veil, with the word on it */
+  .pj-tile.is-dimmed::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--color-background-card);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .pj-tile-mark {
+    position: absolute;
+    z-index: 2;
+    top: var(--spacing-2);
+    left: var(--spacing-2);
+    padding: var(--spacing-0-5) var(--spacing-2);
+    border-radius: var(--radius-full);
+    background: var(--color-overlay);
+    color: var(--color-on-dark);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    pointer-events: none;
+  }
+  /* where the full file of a finished item is, when it is not on this laptop: a small quiet mark in the corner */
+  .pj-tile-where {
+    position: absolute;
+    z-index: 2;
+    top: var(--spacing-1-5);
+    right: var(--spacing-1-5);
+    display: grid;
+    place-items: center;
+    width: var(--spacing-5);
+    height: var(--spacing-5);
+    border-radius: var(--radius-full);
+    background: var(--color-overlay);
+    color: var(--color-on-dark);
+  }
+  /* "Get in 4K" runs (a finished item of Google Flow is fetched there in a bigger size): the picture stays in sight
+     under a veil with a turning ring and the words */
+  .pj-tile-getting {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-2);
+    background: var(--color-overlay);
+    color: var(--color-on-dark);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+  }
+  .pj-ring.is-turning {
+    --p: 28;
+    animation: pj-turn calc(var(--duration-slow) * 2) linear infinite;
+  }
+  /* its bigger file is in the project's folder, beside the original: a small plate in the corner, like the kind mark */
+  .pj-tile-big {
+    position: absolute;
+    z-index: 2;
+    top: var(--spacing-1-5);
+    left: var(--spacing-1-5);
+    display: grid;
+    place-items: center;
+    height: var(--spacing-5);
+    padding-inline: var(--spacing-1-5);
+    border-radius: var(--radius-inner);
+    background: color-mix(in srgb, black 62%, transparent);
+    box-shadow: inset 0 0 0 var(--border-width) color-mix(in srgb, white 22%, transparent);
+    color: white;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+  .pj-tag.is-big {
+    border-color: var(--color-accent);
+    color: var(--color-text-primary);
+  }
+  .pj-tag.is-busy {
+    color: var(--color-text-primary);
+  }
+  .pj-row.is-dimmed .pj-row-thumb img {
+    opacity: 0.4;
+  }
+
+  /* ---------- a row of the list ---------- */
+  .pj-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--spacing-3);
+    align-items: center;
+    padding: var(--spacing-2);
+    border-radius: var(--radius-container);
+    cursor: pointer;
+    contain: layout paint style;
+  }
+  .pj-row:hover {
+    background: var(--color-overlay-hover);
+  }
+  .pj-row.is-selected {
+    background: var(--color-background-card);
+    box-shadow: inset 0 0 0 var(--border-width) var(--color-accent);
+  }
+  .pj-row:focus-visible {
+    outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+    outline-offset: calc(var(--focus-outline-width) * -1);
+  }
+  .pj-row-thumb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: var(--rh);
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--radius-element);
+    background-color: var(--color-background-muted);
+    background-size: 100% 100%;
+    color: var(--color-icon-error);
+  }
+  .pj-row-thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pj-row-main {
+    display: grid;
+    gap: var(--spacing-2);
+    min-width: 0;
+  }
+  .pj-row-prompt {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--color-text-primary);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-leading);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .pj-row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-1-5);
+  }
+  .pj-row-time {
+    padding-inline-end: var(--spacing-1-5);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+  }
+  .pj-row-time b {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+  .pj-tag {
+    display: inline-flex;
+    align-items: center;
+    height: var(--spacing-5);
+    padding-inline: var(--spacing-2);
+    border: var(--border-width) solid var(--color-border-emphasized);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+  }
+  .pj-tag.is-bad {
+    border-color: var(--color-border-error);
+    color: var(--color-text-error);
+  }
+  .pj-mini {
+    flex: none;
+    width: var(--spacing-5);
+    height: var(--spacing-5);
+    border-radius: var(--radius-inner);
+    background: var(--color-background-card);
+    /* the whole picture, never a cut of it */
+    object-fit: contain;
+  }
+  .pj-mini.is-audio {
+    display: grid;
+    place-items: center;
+    color: var(--color-text-secondary);
+  }
+
+  /* An @ mention in a prompt: a small box around its name, in the colour of what it names. A video is orange, a
+     picture green, sound a quiet light tone; a mention that names no reference is red. The box has the same room
+     at its left and its right, and takes no room of its own: its padding is taken back by its margin, so the text
+     is laid out as if the box were not there (the prompt box's textarea and its mirror must agree to the pixel). */
+  .pj-mention {
+    --chip: var(--tv-green);
+    --chip-tint: var(--tv-green-tint);
+    --chip-pad: calc(var(--spacing-1) * 0.75);
+    margin-inline: calc(var(--chip-pad) * -1);
+    padding: 0 var(--chip-pad);
+    border-radius: var(--radius-inner);
+    background: var(--chip-tint);
+    box-shadow: inset 0 0 0 var(--border-width) color-mix(in srgb, var(--chip) 45%, transparent);
+    color: var(--chip);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .pj-mention.is-video {
+    --chip: var(--tv-orange);
+    --chip-tint: var(--tv-orange-tint);
+  }
+  .pj-mention.is-audio {
+    --chip: var(--tv-paper);
+    --chip-tint: color-mix(in srgb, var(--tv-paper) 10%, transparent);
+  }
+  .pj-mention.is-bad {
+    --chip: var(--color-on-error-muted);
+    --chip-tint: var(--color-error-muted);
+  }
+  /* the mention under the pointer in the prompt box: a click takes it out, and a small cross says so */
+  .pj-mention.is-hot {
+    position: relative;
+    box-shadow: inset 0 0 0 var(--border-width) var(--chip), 0 0 0 var(--border-width) var(--chip);
+  }
+  .pj-mention.is-hot::after {
+    content: "\00d7";
+    position: absolute;
+    top: calc(var(--spacing-1-5) * -1);
+    right: calc(var(--spacing-1-5) * -1);
+    display: grid;
+    place-items: center;
+    width: var(--spacing-3);
+    height: var(--spacing-3);
+    border-radius: var(--radius-full);
+    background: var(--chip);
+    color: var(--color-background-surface);
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+  }
+
+  /* ---------- a reference file: its tile in the Make form and the viewer (RefTile.tsx) ---------- */
+  /* A reference is shown as it is: one height, the width its own shape gives it, the whole picture and nothing laid
+     over it. A very long picture is fitted inside the widest box, whole. */
+  .pj-ref {
+    --ref-h: calc(var(--spacing-9) * 2);
+    --ref-max: calc(var(--spacing-10) * 4);
+    position: relative;
+    display: inline-grid;
+    justify-items: center;
+    gap: var(--spacing-1);
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+  }
+  .pj-ref figcaption {
+    max-width: var(--ref-max);
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* the name the prompt uses has the colour its mention has there: a picture green, a video orange */
+  .pj-ref[data-kind="image"] figcaption {
+    color: var(--tv-green);
+  }
+  .pj-ref[data-kind="video"] figcaption {
+    color: var(--tv-orange);
+  }
+  .pj-ref[data-kind="audio"] figcaption {
+    color: var(--tv-paper);
+  }
+  .pj-ref-box {
+    position: relative;
+    display: block;
+    height: var(--ref-h);
+    min-width: var(--spacing-8);
+    overflow: hidden;
+    border-radius: var(--radius-element);
+    background: var(--color-background-muted);
+    /* an edge around the picture, outside it */
+    box-shadow: 0 0 0 var(--border-width) var(--color-border);
+  }
+  .pj-ref-box img {
+    display: block;
+    width: auto;
+    max-width: var(--ref-max);
+    height: 100%;
+    object-fit: contain;
+  }
+  /* the place of a picture whose small picture is being made: its true shape, empty for a moment */
+  .pj-ref-blank {
+    display: grid;
+    place-items: center;
+    width: auto;
+    min-width: var(--spacing-8);
+    max-width: var(--ref-max);
+    height: 100%;
+    aspect-ratio: 1;
+  }
+  .pj-ref-open {
+    display: block;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: zoom-in;
+  }
+  .pj-ref-open:focus-visible {
+    outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+    outline-offset: calc(var(--focus-outline-width) * -1);
+  }
+  /* a file with no picture to show: a sound clip, a video whose frame is not read yet */
+  .pj-ref-icon {
+    display: grid;
+    place-items: center;
+    width: var(--ref-h);
+    height: 100%;
+    color: var(--color-text-secondary);
+  }
+  /* a video's small play mark, in the corner */
+  .pj-ref-play {
+    position: absolute;
+    left: var(--spacing-1);
+    bottom: var(--spacing-1);
+    display: grid;
+    place-items: center;
+    width: var(--spacing-4);
+    height: var(--spacing-4);
+    border-radius: var(--radius-full);
+    background: var(--color-overlay);
+    color: var(--color-on-dark);
+    pointer-events: none;
+  }
+  /* the small cross that takes a file away: seen under the pointer, and always on a file that is not in */
+  .pj-ref-x {
+    position: absolute;
+    top: var(--spacing-1);
+    right: var(--spacing-1);
+    display: grid;
+    place-items: center;
+    width: var(--spacing-5);
+    height: var(--spacing-5);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--color-overlay);
+    color: var(--color-on-dark);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity var(--duration-fast-min);
+  }
+  .pj-ref:hover .pj-ref-x,
+  .pj-ref-x:focus-visible,
+  .pj-ref.is-adding .pj-ref-x,
+  .pj-ref.is-refused .pj-ref-x {
+    opacity: 1;
+  }
+  /* a file that is being added: a turning ring and the file's name, under a slow light */
+  .pj-ref.is-adding .pj-ref-box {
+    width: calc(var(--spacing-12) * 2);
+  }
+  .pj-ref.is-adding .pj-ref-box::before,
+  .pj-ref-box.is-loading::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, var(--color-overlay-hover) 50%, transparent 70%);
+    background-size: 220% 100%;
+    animation: pj-sheen calc(var(--duration-slow) * 2) linear infinite;
+  }
+  .pj-ref-wait {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--spacing-1-5);
+    padding: var(--spacing-1) var(--spacing-1-5);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--text-body-leading);
+    text-align: center;
+  }
+  .pj-ref-wait > span:last-child {
+    display: -webkit-box;
+    max-width: 100%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  /* a file that could not be taken: its name and why, until the person closes it */
+  .pj-ref.is-refused {
+    display: block;
+  }
+  .pj-ref-why {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    column-gap: var(--spacing-2);
+    row-gap: var(--spacing-0-5);
+    width: calc(var(--spacing-12) * 4.5);
+    max-width: 100%;
+    min-height: var(--ref-h);
+    padding: var(--spacing-2) var(--spacing-7) var(--spacing-2) var(--spacing-2);
+    border: var(--border-width) solid var(--color-border-error);
+    border-radius: var(--radius-element);
+    background: var(--color-error-muted);
+    color: var(--color-on-error-muted);
+    font-size: var(--font-size-sm);
+    line-height: var(--text-body-leading);
+  }
+  .pj-ref-why > .sym {
+    grid-row: 1 / span 2;
+  }
+  .pj-ref-why b {
+    overflow: hidden;
+    font-weight: var(--font-weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pj-ref-why span {
+    overflow-wrap: anywhere;
+  }
+
+  /* the small picture of a reference in a list row: the whole picture inside a small square */
+  .pj-refmini {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--spacing-10);
+    height: var(--spacing-10);
+    overflow: hidden;
+    border-radius: var(--radius-inner);
+    background: var(--color-background-muted);
+    color: var(--color-text-secondary);
+  }
+  .pj-refmini img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* the whole picture inside the square, whatever its shape */
+    object-fit: contain;
+  }
+  .pj-refmini > .pj-refmini-play {
+    position: absolute;
+    left: var(--spacing-0-5);
+    bottom: var(--spacing-0-5);
+    color: var(--color-on-dark);
+    filter: drop-shadow(0 0 var(--spacing-0-5) var(--color-shadow));
+  }
+
+  /* the card that shows a reference larger under the pointer: its true shape, fitted inside one size */
+  .pj-card {
+    --card-side: calc(var(--spacing-10) * 8);
+    display: grid;
+    justify-items: start;
+    gap: var(--spacing-2);
+    max-width: var(--card-side);
+    margin: 0;
+  }
+  .pj-card-media {
+    display: block;
+    width: auto;
+    max-width: var(--card-side);
+    height: auto;
+    max-height: var(--card-side);
+    border-radius: var(--radius-inner);
+    background: var(--color-background-muted);
+  }
+  .pj-card-note {
+    display: grid;
+    place-items: center;
+    width: calc(var(--spacing-12) * 3);
+    height: calc(var(--spacing-12) * 2);
+    border-radius: var(--radius-inner);
+    background: var(--color-background-muted);
+    color: var(--color-text-secondary);
+  }
+  .pj-card figcaption {
+    display: grid;
+    gap: var(--spacing-0-5);
+    min-width: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--text-body-leading);
+    overflow-wrap: anywhere;
+  }
+  .pj-card figcaption b {
+    color: var(--color-text-primary);
+    font-size: var(--text-body-size);
+    font-weight: var(--font-weight-semibold);
+  }
+  .pj-card figcaption i {
+    padding-top: var(--spacing-1);
+    font-style: normal;
+  }
+  /* a card never takes the pointer: it closes when the pointer leaves its mention or tile, also when it lies over
+     the tile beside it */
+  .pj-card-aside {
+    pointer-events: none;
+  }
+
+  /* ---------- the viewer's stage: a playing video, or a picture ---------- */
+  .pj-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-height: 70vh;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-container);
+    background: var(--color-background-muted);
+  }
+  .pj-stage.is-video,
+  .pj-stage.is-picture {
+    cursor: pointer;
+  }
+  /* in the viewer the stage has the whole height of the panel; the picture or video keeps its shape inside it */
+  .pj-stage.is-full {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+  /* the viewer: a note (when there is one), then the stage, which takes all the height that is left */
+  .pj-view {
+    min-height: 0;
+  }
+  .pj-view-stage {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--color-background-muted);
+  }
+  /* the details, laid over the stage: the prompt, the references, the settings */
+  .pj-view-details {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow-y: auto;
+    background: var(--color-background-surface);
+  }
+  .pj-stage:focus-visible {
+    outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+  /* the poster, blurred, fills what the video leaves free */
+  .pj-stage-amb {
+    position: absolute;
+    left: -8%;
+    top: -8%;
+    width: 116%;
+    max-width: none;
+    height: 116%;
+    object-fit: cover;
+    filter: blur(var(--spacing-10)) brightness(0.5);
+  }
+  /* over the whole stage, never sizing it: the stage's shape comes from the item, up to its tallest */
+  .pj-stage video,
+  .pj-stage-picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .pj-stage-note {
+    position: relative;
+    padding: var(--spacing-6);
+    color: var(--color-text-secondary);
+    text-align: center;
+  }
+  .pj-stage-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: var(--spacing-12);
+    height: var(--spacing-12);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--color-overlay);
+    color: var(--color-on-dark);
+    cursor: pointer;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity var(--duration-fast-min);
+    backdrop-filter: blur(var(--spacing-2));
+  }
+  .pj-stage-bar {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: grid;
+    gap: var(--spacing-2);
+    padding: var(--spacing-8) var(--spacing-3) var(--spacing-3);
+    background: linear-gradient(to top, var(--color-overlay), transparent);
+    color: var(--color-on-dark);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    opacity: 0;
+    transition: opacity var(--duration-fast-min);
+  }
+  .pj-stage:hover .pj-stage-play,
+  .pj-stage:hover .pj-stage-bar,
+  .pj-stage:not(.is-playing) .pj-stage-play,
+  .pj-stage:not(.is-playing) .pj-stage-bar {
+    opacity: 1;
+  }
+  .pj-stage-track {
+    height: var(--spacing-1);
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background: var(--color-track);
+  }
+  .pj-stage-track i {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+  }
+  /* holds the hidden video that warms the next item */
+  .pj-prefetch {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* ---------- the prompt box: a see-through textarea over a mirror that paints the mentions ---------- */
+  /* its height is the person's own: the handle under it drags it taller or shorter (PromptBox.tsx) */
+  .pj-prompt {
+    position: relative;
+    border: var(--border-width) solid var(--color-border-emphasized);
+    border-radius: var(--radius-element);
+    background: var(--color-background-surface);
+  }
+  .pj-prompt:hover {
+    box-shadow: var(--shadow-inset-hover);
+  }
+  .pj-prompt:focus-within {
+    box-shadow: var(--shadow-inset-selected);
+  }
+  .pj-prompt textarea,
+  .pj-prompt-mirror {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: var(--spacing-2) var(--spacing-3);
+    border: 0;
+    /* both layers have the same font and the same lines, so the textarea's caret stands where the mirror's text is */
+    font-family: var(--font-family-body);
+    font-size: var(--text-body-size);
+    font-weight: var(--text-body-weight);
+    /* one fixed line height, tall enough for a mention's box */
+    line-height: var(--spacing-6);
+    letter-spacing: 0;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .pj-prompt textarea {
+    overflow: auto;
+    background: transparent;
+    color: transparent;
+    caret-color: var(--color-text-primary);
+    outline: none;
+    resize: none;
+    scrollbar-width: none;
+  }
+  /* over a mention the pointer says that a click does something (it takes the mention out) */
+  .pj-prompt textarea.is-on-mention {
+    cursor: pointer;
+  }
+  /* the hint of the empty box, painted by the mirror in the text's plain font */
+  .pj-prompt-hint {
+    color: var(--color-text-secondary);
+    font-family: var(--font-family-body);
+  }
+  .pj-prompt-mirror {
+    overflow: hidden;
+    color: var(--color-text-primary);
+    pointer-events: none;
+  }
+  /* The handle under the box: a strip of its own with a grip that is seen at rest, brighter under the pointer.
+     (The design system's grip is nearly invisible at rest on this dark panel.) */
+  .pj-grow .astryx-resize-handle {
+    height: var(--spacing-3);
+  }
+  .pj-grow .astryx-resize-handle-pill {
+    width: var(--spacing-10);
+    height: var(--spacing-1);
+    background: var(--color-text-secondary);
+  }
+  .pj-grow .astryx-resize-handle:hover .astryx-resize-handle-pill,
+  .pj-grow .astryx-resize-handle:focus-visible .astryx-resize-handle-pill,
+  .pj-grow .astryx-resize-handle:active .astryx-resize-handle-pill {
+    background: var(--color-accent);
+  }
+  /* the place of the '@' whose list is open: the list of references hangs under it */
+  .pj-prompt-mark {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--border-width);
+    height: var(--text-body-leading);
+    pointer-events: none;
+  }
+
+  /* ---------- the Make form: its two sides, at its top left ---------- */
+  /* Video or picture is the form's first choice: two large icons with no words (each icon's word is under the
+     pointer), in buttons that are taller and wider than a usual switch. */
+  .pj-sides .astryx-segmented-control {
+    height: auto;
+  }
+  .pj-sides .astryx-segmented-control-item {
+    min-height: var(--spacing-12);
+    padding-inline: var(--spacing-5);
+  }
+  /* the icon's own box grows with the icon */
+  .pj-sides .astryx-segmented-control-item > span:first-child,
+  .pj-sides .astryx-segmented-control-item svg {
+    width: var(--spacing-8);
+    height: var(--spacing-8);
+    flex: none;
+  }
+  /* the side that is on has the accent's edge and fill, like the way that is on further down: told at a glance */
+  .pj-sides .astryx-segmented-control-item[aria-checked="true"] {
+    box-shadow: inset 0 0 0 calc(var(--border-width) * 2) var(--color-accent);
+    background: var(--color-accent-muted);
+    color: var(--color-text-primary);
+  }
+
+  /* ---------- the Make form: the ways of making, one button each ---------- */
+  /* Each way has an edge, so it reads as a button also while it is off; the one that is on has the accent's edge.
+     (The design system draws a toggle with no edge; these rules are for this one group only.) */
+  .pj-ways .astryx-toggle-button-group {
+    gap: var(--spacing-1-5);
+  }
+  .pj-ways .astryx-toggle-button {
+    justify-content: flex-start;
+    min-height: var(--spacing-10);
+    border: var(--border-width) solid var(--color-border-emphasized);
+  }
+  .pj-ways .astryx-toggle-button > span:first-child {
+    justify-content: flex-start;
+  }
+  /* the one that is on is filled too, so it is told from the others at a glance, not by its edge alone */
+  .pj-ways .astryx-toggle-button[data-is-pressed="true"] {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 var(--border-width) var(--color-accent);
+    background: var(--color-accent-muted);
+  }
+
+  /* ---------- the Make form: the lock at the right end of a heading (Lock.tsx) ---------- */
+  /* A small lock, no box around it. Open: a quiet outline that brightens under the pointer. Closed: the filled lock
+     in orange on a light orange plate, so a closed lock is told from an open one at a glance. */
+  .pj-lockhead {
+    min-height: var(--spacing-5);
+  }
+  .pj-lock {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--spacing-5);
+    height: var(--spacing-5);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-inner);
+    background: none;
+    color: var(--tv-muted);
+    cursor: pointer;
+    transition: color var(--duration-fast-min), background-color var(--duration-fast-min);
+  }
+  .pj-lock:hover {
+    background: var(--color-overlay-hover);
+    color: var(--tv-paper);
+  }
+  .pj-lock:focus-visible {
+    outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+    outline-offset: var(--focus-outline-offset);
+  }
+  .pj-lock.is-on,
+  .pj-lock.is-on:hover {
+    background: var(--tv-orange-tint);
+    color: var(--tv-orange);
+  }
+  /* nothing to lock here now (the way of making sets the value) */
+  .pj-lock.is-off:not(.is-on) {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .pj-lock.is-off:not(.is-on):hover {
+    background: none;
+    color: var(--tv-muted);
+  }
+  /* a locked way of making: the ways that are off step back, the one that is on stays as it is */
+  .pj-ways.is-locked .astryx-toggle-button:not([data-is-pressed="true"]) {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  /* ---------- the Make form: files held over it, and the moment an item was put back into it ---------- */
+  .pj-make.is-dropping {
+    outline: calc(var(--border-width) * 2) solid var(--color-accent);
+    outline-offset: calc(var(--border-width) * -2);
+  }
+  .pj-make.is-flashing {
+    animation: pj-flash var(--duration-medium-max) var(--ease-standard);
+  }
+
+  @keyframes pj-sheen {
+    from {
+      background-position: 120% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+  @keyframes pj-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes pj-flash {
+    from {
+      box-shadow: inset 0 0 0 calc(var(--border-width) * 2) var(--color-accent);
+    }
+    to {
+      box-shadow: inset 0 0 0 calc(var(--border-width) * 2) transparent;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-tile.is-waiting::before,
+  .pj-ring.is-turning,
+  .pj-ref.is-adding .pj-ref-box::before,
+  .pj-ref-box.is-loading::before,
+  .pj-make.is-flashing {
+    animation: none;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "_source": "https://docs.kie.ai/file-upload-api/quickstart.md",
+  "success": true,
+  "code": 200,
+  "msg": "File uploaded successfully",
+  "data": {
+    "fileName": "ref.png",
+    "filePath": "takes/ref.png",
+    "downloadUrl": "https://tempfile.redpandaai.example/takes/ref.png",
+    "fileSize": 48213,
+    "mimeType": "image/png",
+    "uploadedAt": "2026-11-12T10:00:00.000Z"
+  }
+}
